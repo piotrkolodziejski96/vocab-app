@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nauka słówek</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📚 Nauka słówek</h2>
+
+<div class="card">
+  <h1 id="polishWord"></h1>
+
+  <input id="answer" placeholder="Tłumaczenie">
+  <br><br>
+
+  <button onclick="check()">Sprawdź</button>
+  <p id="result"></p>
+
+  <button onclick="next()">Następne</button>
+</div>
+
+<hr>
+
+<h3>➕ Dodaj słówko</h3>
+
+<input id="newPl" placeholder="Polski">
+<input id="newEn" placeholder="Angielski">
+<br>
+<button onclick="addWord()">Dodaj</button>
+
+<script>
+let words = JSON.parse(localStorage.getItem("words")) || [
+  { pl: "dom", en: "house" },
+  { pl: "pies", en: "dog" }
+];
+
+let index = 0;
+
+function save() {
+  localStorage.setItem("words", JSON.stringify(words));
+}
+
+function show() {
+  document.getElementById("polishWord").innerText = words[index].pl;
+}
+
+function check() {
+  let input = document.getElementById("answer").value.toLowerCase().trim();
+  let correct = words[index].en;
+
+  document.getElementById("result").innerText =
+    input === correct ? "✅ Dobrze!" : "❌ " + correct;
+}
+
+function next() {
+  index = (index + 1) % words.length;
+  document.getElementById("answer").value = "";
+  document.getElementById("result").innerText = "";
+  show();
+}
+
+function addWord() {
+  let pl = document.getElementById("newPl").value;
+  let en = document.getElementById("newEn").value;
+
+  if (!pl || !en) return;
+
+  words.push({ pl, en });
+  save();
+
+  document.getElementById("newPl").value = "";
+  document.getElementById("newEn").value = "";
+
+  alert("Dodano!");
+}
+
+show();
+</script>
+
+</body>
+</html>
